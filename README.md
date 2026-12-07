@@ -9,24 +9,25 @@ Node.js-приложение на Express, которое превращает �
 ## Структура проекта
 
 lab6/
-- ├── server.js — сервер на Express
-- ├── package.json — зависимости и скрипты запуска
-- ├── package-lock.json
-- ├── node_modules/
-- ├── README.md
-- └── public/
--  ├── index.html — главная страница
--  ├── about.html — страница «Обо мне»
--  ├── lab_6.css — стили
--  ├── script.js — логика ЛР №4 и №5
--  ├── pwa.js — регистрация Service Worker и загрузка цитат
--  ├── sw.js — Service Worker (кэширование статики)
--  ├── manifest.json — манифест PWA
-- ├──   icons/
-- ├──     icon.svg — иконка приложения
-- └──   photos/
-- ├──     bg.jpg
-- └──     photo_web.jpg
+lab6/
+├── server.js
+├── package.json
+├── package-lock.json
+├── node_modules/
+├── README.md
+└── public/
+    ├── index.html
+    ├── about.html
+    ├── lab_6.css
+    ├── script.js
+    ├── pwa.js
+    ├── sw.js
+    ├── manifest.json
+    ├── icons/
+    │   └── icon.svg
+    └── photos/
+        ├── bg.jpg
+        └── photo_web.jpg
 
 ## Что реализовано
 
