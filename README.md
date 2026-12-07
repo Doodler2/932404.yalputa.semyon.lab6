@@ -8,26 +8,25 @@ Node.js-приложение на Express, которое превращает �
 
 ## Структура проекта
 
-lab6/
-lab6/
-├── server.js
-├── package.json
-├── package-lock.json
-├── node_modules/
-├── README.md
-└── public/
-    ├── index.html
-    ├── about.html
-    ├── lab_6.css
-    ├── script.js
-    ├── pwa.js
-    ├── sw.js
-    ├── manifest.json
-    ├── icons/
-    │   └── icon.svg
-    └── photos/
-        ├── bg.jpg
-        └── photo_web.jpg
+-lab6/
+-├── server.js
+-├── package.json
+-├── package-lock.json
+-├── node_modules/
+-├── README.md
+-└── public/
+-    ├── index.html
+-    ├── about.html
+-    ├── lab_6.css
+-    ├── script.js
+-    ├── pwa.js
+-    ├── sw.js
+-    ├── manifest.json
+-    ├── icons/
+-    │   └── icon.svg
+-    └── photos/
+-        ├── bg.jpg
+-        └── photo_web.jpg
 
 ## Что реализовано
 
