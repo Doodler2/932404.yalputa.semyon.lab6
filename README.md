@@ -25,8 +25,8 @@ Node.js-приложение на Express, которое превращает �
 -    ├── icons/
 -    │   └── icon.svg
 -    └── photos/
--        ├── bg.jpg
--        └── photo_web.jpg
+-    bg.jpg
+-    photo_web.jpg
 
 ## Что реализовано
 
