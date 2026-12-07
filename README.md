@@ -8,13 +8,13 @@ Node.js-приложение на Express, которое превращает �
 
 ## Структура проекта
 
--lab6/
--├── server.js
--├── package.json
--├── package-lock.json
--├── node_modules/
--├── README.md
--└── public/
+- lab6/
+- ├── server.js
+- ├── package.json
+- ├── package-lock.json
+- ├── node_modules/
+- ├── README.md
+- └── public/
 -    ├── index.html
 -    ├── about.html
 -    ├── lab_6.css
