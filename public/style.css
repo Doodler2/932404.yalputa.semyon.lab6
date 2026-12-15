@@ -1,0 +1,107 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #242d26;
+  background: #f7f5ed;
+}
+
+body {
+  margin: 0;
+  line-height: 1.65;
+}
+
+.shell {
+  width: min(45rem, calc(100% - 2.5rem));
+  margin-inline: auto;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  padding-block: 1.25rem;
+  border-bottom: 1px solid #c9cfc5;
+}
+
+a {
+  color: #265840;
+  text-underline-offset: 0.2em;
+}
+
+[aria-current="page"] {
+  font-weight: 700;
+}
+
+main {
+  padding-block: clamp(2rem, 8vw, 5rem);
+}
+
+h1,
+blockquote {
+  font-family: Georgia, serif;
+  line-height: 1.15;
+}
+
+h1 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(2.2rem, 7vw, 4rem);
+}
+
+figure {
+  margin: 0 0 1.5rem;
+  min-height: 8rem;
+  padding: clamp(1.25rem, 5vw, 2.5rem);
+  border-inline-start: 4px solid #427059;
+  background: #e8eee6;
+}
+
+blockquote {
+  margin: 0;
+  font-size: clamp(1.6rem, 5vw, 2.5rem);
+}
+
+figcaption {
+  margin-top: 1rem;
+  color: #3d5646;
+}
+
+form {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+select,
+button {
+  padding: 0.6rem 0.9rem;
+  border: 1px solid #265840;
+  border-radius: 0.35rem;
+  font: inherit;
+}
+
+select {
+  color: inherit;
+  background: #fff;
+}
+
+button {
+  background: #265840;
+  color: #fff;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+:focus-visible {
+  outline: 2px solid #265840;
+  outline-offset: 3px;
+}

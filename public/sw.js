@@ -1,54 +1,48 @@
-const CACHE_NAME = 'designer-pwa-v1';
-const STATIC_ASSETS = [
-    '/',
-    '/index.html',
-    '/about.html',
-    '/lab_6.css',
-    '/script.js',
-    '/pwa.js',
-    '/manifest.json',
-    '/icons/icon.svg',
-    '/photos/bg.jpg',
-    '/photos/photo_web.jpg'
+importScripts('/logic.js');
+
+const prefix = 'quote-generator-';
+const cacheName = prefix + 'v3';
+const assets = [
+  '/', '/about', '/style.css', '/app.js', '/logic.js', '/register-worker.js',
+  '/manifest.json', '/icon-192.png', '/icon-512.png', '/quotes.json',
 ];
 
 self.addEventListener('install', (event) => {
-    event.waitUntil(
-        caches.open(CACHE_NAME).then((cache) => cache.addAll(STATIC_ASSETS))
-    );
-    self.skipWaiting();
+  event.waitUntil((async () => {
+    const cache = await caches.open(cacheName);
+    await cache.addAll(assets.map((asset) => new Request(asset, { cache: 'reload' })));
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', (event) => {
-    event.waitUntil(
-        caches.keys().then((keys) =>
-            Promise.all(
-                keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
-            )
-        )
-    );
-    self.clients.claim();
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter((key) => key.startsWith(prefix) && key !== cacheName)
+      .map((key) => caches.delete(key)));
+    await self.clients.claim();
+  })());
 });
 
 self.addEventListener('fetch', (event) => {
-    const url = new URL(event.request.url);
-    if (url.pathname.startsWith('/api/')) {
-        return;
-    }
-    event.respondWith(
-        caches.match(event.request).then((cached) => {
-            if (cached) {
-                return cached;
-            }
-            return fetch(event.request)
-                .then((response) => {
-                    const copy = response.clone();
-                    caches.open(CACHE_NAME).then((cache) => {
-                        cache.put(event.request, copy);
-                    });
-                    return response;
-                })
-                .catch(() => caches.match('/index.html'));
-        })
-    );
+  const url = new URL(event.request.url);
+  if (event.request.method !== 'GET' || url.origin !== self.location.origin) return;
+
+  if (url.pathname === '/api/quote') {
+    event.respondWith(fetch(event.request).catch(async () => {
+      const cache = await caches.open(cacheName);
+      const source = await cache.match('/quotes.json');
+      if (!source) return Response.json({ error: 'Offline data unavailable' }, { status: 503 });
+      const [status, body] = apiResult(url.searchParams, await source.json());
+      return Response.json(body, { status });
+    }));
+    return;
+  }
+
+  if (assets.includes(url.pathname)) {
+    event.respondWith(fetch(event.request).catch(async () => {
+      const cache = await caches.open(cacheName);
+      return (await cache.match(url.pathname)) || Response.error();
+    }));
+  }
 });

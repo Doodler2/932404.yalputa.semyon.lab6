@@ -1,8 +1,8 @@
 {
-  "name": "932404.yalputa.semyon.lab5-main",
+  "name": "quote-generator",
   "version": "1.0.0",
-  "description": "Учебный проект по веб-технологиям. Вариант 14. Автор: Ялпута Семён.",
-  "main": "script.js",
+  "description": "Лабораторная работа на Express",
+  "main": "server.js",
   "scripts": {
     "start": "node server.js"
   },
@@ -10,6 +10,7 @@
   "author": "",
   "license": "ISC",
   "type": "commonjs",
+  "private": true,
   "dependencies": {
     "express": "^5.3.0"
   }
